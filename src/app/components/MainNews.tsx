@@ -24,7 +24,7 @@ const MainNews = ({ news }: { news: News[] }) => {
         className="group block w-full md:w-1/2"
       >
         <div className="card h-full overflow-hidden bg-base-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-          <figure className="h-52 overflow-hidden sm:h-60 md:h-64">
+          <figure className="h-52 overflow-hidden sm:h-60 md:min-h-64 md:flex-1">
             <Image
               src={firstNews.imageUrl}
               height={600}
@@ -34,7 +34,7 @@ const MainNews = ({ news }: { news: News[] }) => {
             />
           </figure>
 
-          <div className="card-body gap-2 p-4 sm:p-5">
+          <div className="flex shrink-0 flex-col gap-2 p-4 sm:p-5">
             <p className="text-sm font-semibold text-red-600">
               {firstNews.category}
             </p>
@@ -43,7 +43,7 @@ const MainNews = ({ news }: { news: News[] }) => {
               {firstNews.title}
             </h2>
 
-            <p className="line-clamp-3 text-sm leading-6 text-gray-600 sm:text-base">
+            <p className="line-clamp-4 text-sm leading-6 text-gray-600 sm:text-base">
               {firstNews.description}
             </p>
           </div>
@@ -58,14 +58,34 @@ const MainNews = ({ news }: { news: News[] }) => {
             href={`/news/${on.id}`}
             className="group block"
           >
-            <div className="card h-full bg-base-100 p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-5">
-              <p className="text-sm font-semibold text-red-600">
-                {on.category}
-              </p>
+            <div className="card card-side h-full items-stretch overflow-hidden bg-base-100 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+              {on.imageUrl && (
+                <figure className="min-h-24 w-28 shrink-0 overflow-hidden sm:w-32">
+                  <Image
+                    src={on.imageUrl}
+                    height={300}
+                    width={300}
+                    alt={on.imageAlt || on.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </figure>
+              )}
 
-              <h2 className="mt-1 line-clamp-2 text-sm font-semibold leading-6 transition-colors duration-300 group-hover:text-red-700 sm:text-base">
-                {on.title}
-              </h2>
+              <div className="flex min-w-0 flex-1 flex-col justify-center p-2.5 sm:p-3">
+                <p className="text-xs font-semibold text-red-600 sm:text-sm">
+                  {on.category}
+                </p>
+
+                <h2 className="mt-0.5 line-clamp-2 text-sm font-semibold leading-5 transition-colors duration-300 group-hover:text-red-700 sm:text-base sm:leading-6">
+                  {on.title}
+                </h2>
+
+                {on.description && (
+                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-gray-600 sm:text-sm">
+                    {on.description}
+                  </p>
+                )}
+              </div>
             </div>
           </Link>
         ))}
