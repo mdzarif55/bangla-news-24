@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Marquee from "./components/Marquee";
+import { Analytics } from "@vercel/analytics/next";
 
 const notoSerifBenglai = Noto_Serif_Bengali({
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   </main>
 
   <Footer />
+  <Analytics />
 </body>
     </html>
   );
